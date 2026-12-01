@@ -1,0 +1,8 @@
+bin/
+obj/
+bin-release/
+*.exe
+*.zip
+ENCARGO-CLAUDE.md
+ENVIAR-A-CLAUDE.cmd
+Johto Launcher.exe.config
