@@ -122,7 +122,7 @@ namespace JohtoLauncher.Ui
             JohtoArt.Quality(g);
             g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
             Draw(g);
-            if (Focused && !Pressed)
+            if (Focused && ShowKeyboardCues && !Pressed)
                 using (var pen = new Pen(Color.FromArgb(140, Theme.Gold)) { DashStyle = DashStyle.Dot })
                     g.DrawRectangle(pen, 1, 1, Width - 3, Height - 3);
         }
@@ -141,35 +141,7 @@ namespace JohtoLauncher.Ui
             var r = new RectangleF(pad, pad, Width - pad * 2, Height - pad * 2 - Theme.F(4));
             if (Pressed) r.Offset(Theme.F(1), Theme.F(2));
             JohtoArt.PaintBrushStroke(g, r, 7, Enabled ? (Pressed ? -0.12f : Hover ? 0.10f : 0f) : 0f, Enabled);
-
-            var textArea = new RectangleF(r.X + r.Height * 0.25f, r.Y, r.Width * 0.84f - r.Height * 0.25f, r.Height);
-            var label = (Text ?? "").ToUpperInvariant();
-            using (var font = Theme.Font(24f, true))
-            {
-                var spacing = Theme.F(10);
-                float w = 0;
-                var widths = new float[label.Length];
-                for (int i = 0; i < label.Length; i++)
-                {
-                    widths[i] = g.MeasureString(label[i].ToString(), font, PointF.Empty, StringFormat.GenericTypographic).Width;
-                    w += widths[i] + (i < label.Length - 1 ? spacing : 0);
-                }
-                float x = textArea.X + (textArea.Width - w) / 2;
-                float y = textArea.Y + textArea.Height / 2 - font.GetHeight(g) * (string.IsNullOrEmpty(Subtitle) ? 0.5f : 0.68f);
-                var color = Enabled ? Theme.Washi : Color.FromArgb(190, 175, 160);
-                using (var shadow = new SolidBrush(Color.FromArgb(120, 40, 0, 10)))
-                using (var b = new SolidBrush(color))
-                    for (int i = 0; i < label.Length; i++)
-                    {
-                        g.DrawString(label[i].ToString(), font, shadow, x + Theme.F(1.5f), y + Theme.F(2), StringFormat.GenericTypographic);
-                        g.DrawString(label[i].ToString(), font, b, x, y, StringFormat.GenericTypographic);
-                        x += widths[i] + spacing;
-                    }
-                if (!string.IsNullOrEmpty(Subtitle))
-                    using (var b = new SolidBrush(Enabled ? Color.FromArgb(240, 255, 226, 196) : color))
-                    using (var sf = new StringFormat { Alignment = StringAlignment.Center })
-                        g.DrawString(Subtitle, Theme.SmallSemi, b, new RectangleF(textArea.X, y + font.GetHeight(g) + Theme.F(2), textArea.Width, Theme.F(22)), sf);
-            }
+            JohtoArt.PaintPlayLabel(g, r, Text, Subtitle, Enabled);
         }
     }
 

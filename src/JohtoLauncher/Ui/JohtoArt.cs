@@ -404,6 +404,73 @@ namespace JohtoLauncher.Ui
             }
         }
 
+        /// <summary>Tipografía del texto del botón «Jugar» (familia, estilo, tamaño en puntos y espaciado entre letras en em).</summary>
+        public static string PlayFamily = "Segoe UI Semibold";
+        public static FontStyle PlayStyle = FontStyle.Regular;
+        public static float PlayPoints = 24f, PlayTracking = 0.32f;
+        public static string PlaySubFamily = "Segoe UI Semibold";
+
+        /// <summary>
+        /// Escribe «JUGAR» y el subtítulo centrados ópticamente sobre la pincelada: se mide la tinta real de las letras
+        /// (no la caja de la fuente) para que el margen de arriba y el de abajo sean iguales.
+        /// </summary>
+        public static void PaintPlayLabel(Graphics g, RectangleF r, string text, string subtitle, bool enabled)
+        {
+            var label = (text ?? "").ToUpperInvariant();
+            float areaX = r.X + r.Height * 0.25f, areaW = r.Width * 0.84f - r.Height * 0.25f;
+            float cx = areaX + areaW / 2;
+            float k = (cx - r.X) / r.Width;
+            float cy = r.Y + r.Height * 0.5f - (float)Math.Sin(Math.PI * k) * r.Height * 0.07f + k * r.Height * 0.04f;
+
+            using (var fam = SafeFamily(PlayFamily))
+            using (var subFam = SafeFamily(PlaySubFamily))
+            using (var title = new GraphicsPath())
+            using (var sub = new GraphicsPath())
+            {
+                float em = PlayPoints * 96f / 72f * Theme.S, x = 0, tracking = em * PlayTracking;
+                foreach (var ch in label)
+                {
+                    using (var cp = new GraphicsPath())
+                    {
+                        cp.AddString(ch.ToString(), fam, (int)PlayStyle, em, PointF.Empty, StringFormat.GenericTypographic);
+                        var b = cp.GetBounds();
+                        if (b.Width <= 0) { x += em * 0.3f; continue; }
+                        using (var m = new Matrix()) { m.Translate(x - b.X, 0); cp.Transform(m); }
+                        title.AddPath(cp, false);
+                        x += b.Width + tracking;
+                    }
+                }
+                var tb = title.GetBounds();
+                bool hasSub = !string.IsNullOrEmpty(subtitle);
+                RectangleF sb = RectangleF.Empty;
+                if (hasSub)
+                {
+                    sub.AddString(subtitle, subFam, (int)FontStyle.Regular, 8.75f * 96f / 72f * Theme.S, PointF.Empty, StringFormat.GenericTypographic);
+                    sb = sub.GetBounds();
+                }
+                float gap = hasSub ? tb.Height * 0.32f : 0;
+                float block = tb.Height + (hasSub ? gap + sb.Height : 0);
+                float top = cy - block / 2;
+                using (var m = new Matrix()) { m.Translate(cx - tb.Width / 2 - tb.X, top - tb.Y); title.Transform(m); }
+                var color = enabled ? Theme.Washi : Color.FromArgb(190, 175, 160);
+                var st = g.Save();
+                g.TranslateTransform(Theme.F(1.5f), Theme.F(2));
+                using (var shadow = new SolidBrush(Color.FromArgb(120, 40, 0, 10))) g.FillPath(shadow, title);
+                g.Restore(st);
+                using (var b = new SolidBrush(color)) g.FillPath(b, title);
+                if (hasSub)
+                {
+                    using (var m = new Matrix()) { m.Translate(cx - sb.Width / 2 - sb.X, top + tb.Height + gap - sb.Y); sub.Transform(m); }
+                    using (var b = new SolidBrush(enabled ? Color.FromArgb(240, 255, 226, 196) : color)) g.FillPath(b, sub);
+                }
+            }
+        }
+
+        private static FontFamily SafeFamily(string name)
+        {
+            try { return new FontFamily(name); } catch (ArgumentException) { return new FontFamily("Segoe UI"); }
+        }
+
         // ---------------- Iconos de trazo fino ----------------
 
         public static void Icon(Graphics g, string kind, float cx, float cy, float size, Color c)
