@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using JohtoLauncher.Core;
@@ -71,7 +71,7 @@ namespace JohtoLauncher.Ui
 
         protected override void Draw(Graphics g)
         {
-            TextRenderer.DrawText(g, "Servidor", Theme.Title, new Rectangle(0, 0, Width, Height), Theme.Washi, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, "Servidor", Theme.ColumnTitle, new Rectangle(0, 0, Width, Height), Theme.Washi, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             string text; Color fg, bg;
             if (Checking) { text = "Consultando…"; fg = Theme.Muted; bg = Theme.LacquerHi; }
             else if (Status?.Responded == true) { text = $"En línea · {Status.LatencyMs} ms"; fg = Theme.Ok; bg = Color.FromArgb(30, 74, 42); }

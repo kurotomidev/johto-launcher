@@ -37,7 +37,7 @@ namespace JohtoLauncher.Ui
         private readonly PillButton _prepare = new PillButton { Name = "preparar", Text = "Solo preparar (sin jugar)", Style = PillStyle.Link, AutoSize = true };
         private readonly PillButton _cancel = new PillButton { Name = "cancelar", Text = "Cancelar", Style = PillStyle.Link, AutoSize = true, Enabled = false };
         private readonly PillButton _openFolder = new PillButton { Name = "abrirCarpeta", Text = "Abrir carpeta del juego", AutoSize = true };
-        private readonly Label _message = UiKit.Label("", Theme.Body, Ok);
+        private readonly Label _message = UiKit.Label("", Theme.PathBody, Ok);
 
         private readonly Label _account = UiKit.Label("", Theme.Small, Theme.Washi);
         private readonly PillButton _login = new PillButton { Name = "iniciarSesion", Text = "Iniciar sesión con Microsoft", Style = PillStyle.Link, AutoSize = true };
@@ -56,7 +56,7 @@ namespace JohtoLauncher.Ui
         private readonly PillButton _saveUrl = new PillButton { Name = "guardarUrl", Text = "Guardar", Style = PillStyle.Solid, AutoSize = true };
         private readonly PillButton _resetUrl = new PillButton { Name = "restablecerUrl", Text = "Restablecer", AutoSize = true };
         private readonly Label _urlStatus = UiKit.Label("", Theme.Small, Theme.Muted);
-        private readonly Label _info = UiKit.Label("", Theme.Small, Theme.Faint);
+        private readonly Label _info = UiKit.Label("", Theme.PathSmall, Theme.Faint);
 
         // --- Resto de la ventana ---
         private readonly ArtPanel _sidebar = new ArtPanel(Scene.Sidebar);
@@ -83,18 +83,18 @@ namespace JohtoLauncher.Ui
         private readonly RowList _playerList = new RowList();
         private readonly AccountFooter _footer = new AccountFooter { Dock = DockStyle.Bottom };
 
-        private readonly Label _modsTitle = UiKit.Label("Mods", Theme.Font(20f), Theme.Washi);
+        private readonly Label _modsTitle = UiKit.Label("Mods", Theme.PageTitle, Theme.Washi);
         private readonly Label _modsSummary = UiKit.Label("", Theme.Body, Theme.Muted);
         private readonly IconButton _modsFolder = new IconButton { Text = "Abrir la carpeta de mods", IconKind = "folder" };
         private readonly Card _modsCard = new Card();
         private readonly RowList _modList = new RowList { EmptyText = "Todavía no hay mods instalados. Pulsa «Jugar» o «Solo preparar» para descargar el pack de Johto." };
 
-        private readonly Label _settingsTitle = UiKit.Label("Ajustes", Theme.Font(20f), Theme.Washi);
+        private readonly Label _settingsTitle = UiKit.Label("Ajustes", Theme.PageTitle, Theme.Washi);
         private readonly Card _serverSettings = new Card { Title = "Servidor de Minecraft", Fill = Theme.Lacquer };
         private readonly Card _gameSettings = new Card { Title = "Juego", Fill = Theme.Lacquer };
         private readonly Card _packSettings = new Card { Title = "Origen del pack (lo indica el administrador)", Fill = Theme.Lacquer };
         private readonly Label _memory = UiKit.Label("", Theme.BodySemi, Theme.Washi);
-        private readonly Label _gameDir = UiKit.Label("", Theme.Small, Theme.Muted);
+        private readonly Label _gameDir = UiKit.Label("", Theme.PathSmall, Theme.Muted);
 
         private readonly System.Windows.Forms.Timer _logTimer = new System.Windows.Forms.Timer { Interval = 1500 };
         private readonly System.Windows.Forms.Timer _serverTimer = new System.Windows.Forms.Timer { Interval = 60000 };

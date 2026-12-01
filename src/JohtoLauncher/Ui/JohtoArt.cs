@@ -405,10 +405,10 @@ namespace JohtoLauncher.Ui
         }
 
         /// <summary>Tipografía del texto del botón «Jugar» (familia, estilo, tamaño en puntos y espaciado entre letras en em).</summary>
-        public static string PlayFamily = "Segoe UI Semibold";
-        public static FontStyle PlayStyle = FontStyle.Regular;
-        public static float PlayPoints = 24f, PlayTracking = 0.32f;
-        public static string PlaySubFamily = "Segoe UI Semibold";
+        public static string PlayFamily = "Yu Gothic UI";
+        public static FontStyle PlayStyle = FontStyle.Bold;
+        public static float PlayPoints = 26f, PlayTracking = 0.16f;
+        public static string PlaySubFamily = "Yu Gothic UI Semibold";
 
         /// <summary>
         /// Escribe «JUGAR» y el subtítulo centrados ópticamente sobre la pincelada: se mide la tinta real de las letras
@@ -464,6 +464,22 @@ namespace JohtoLauncher.Ui
                     using (var b = new SolidBrush(enabled ? Color.FromArgb(240, 255, 226, 196) : color)) g.FillPath(b, sub);
                 }
             }
+        }
+
+        /// <summary>Sello rojo con el kanji 遊 («jugar») apoyado en la cabeza de la pincelada.</summary>
+        public static void PaintPlaySeal(Graphics g, RectangleF r, bool enabled)
+        {
+            float size = r.Height * 0.44f;
+            float cy = r.Y + r.Height * 0.5f - (float)Math.Sin(Math.PI * 0.05) * r.Height * 0.07f;
+            var box = new RectangleF(r.X + r.Height * 0.1f, cy - size / 2, size, size);
+            var st = g.Save();
+            g.TranslateTransform(box.X + size / 2, box.Y + size / 2);
+            g.RotateTransform(-4);
+            g.TranslateTransform(-(box.X + size / 2), -(box.Y + size / 2));
+            using (var sh = new SolidBrush(Color.FromArgb(90, 0, 0, 0))) using (var p = Round(new RectangleF(box.X + Theme.F(2), box.Y + Theme.F(3), size, size), size * 0.18f)) g.FillPath(sh, p);
+            using (var f = new Font(SafeFamily("Yu Gothic UI"), size * 0.52f, FontStyle.Bold, GraphicsUnit.Pixel))
+                Seal(g, box, "遊", f, enabled ? Color.FromArgb(200, 40, 34) : Color.FromArgb(110, 80, 74));
+            g.Restore(st);
         }
 
         private static FontFamily SafeFamily(string name)

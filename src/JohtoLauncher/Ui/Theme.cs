@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Runtime.InteropServices;
 
@@ -45,16 +45,23 @@ namespace JohtoLauncher.Ui
         public static readonly Color Field = Color.FromArgb(18, 8, 9);
 
         public static Font Font(float pt, bool semibold = false, FontStyle style = FontStyle.Regular)
-            => new Font(semibold ? "Segoe UI Semibold" : "Segoe UI", pt, style);
+            => new Font(semibold ? "Yu Gothic UI Semibold" : "Yu Gothic UI", pt, style);
+
+        /// <summary>Gótica japonesa fina para los títulos grandes.</summary>
+        public static Font Light(float pt) => new Font("Yu Gothic UI Light", pt);
 
         public static readonly Font Body = Font(9.75f);
         public static readonly Font Small = Font(8.75f);
         public static readonly Font SmallSemi = Font(8.75f, true);
         public static readonly Font BodySemi = Font(9.75f, true);
         public static readonly Font Heading = Font(13f, true);
-        public static readonly Font Title = Font(14f, true);
-        public static readonly Font Welcome = Font(21f);
-        public static readonly Font WelcomeName = Font(21f, true);
+        public static readonly Font Title = Light(15f);
+        public static readonly Font Welcome = Light(22f);
+        public static readonly Font PageTitle = Light(21f);
+        public static readonly Font ColumnTitle = Font(14f, true);
+        // Las fuentes japonesas dibujan «\» como «¥»: los textos con rutas de Windows usan Segoe UI.
+        public static readonly Font PathBody = new Font("Segoe UI", 9.75f);
+        public static readonly Font PathSmall = new Font("Segoe UI", 8.75f);
         public static readonly Font Mono = new Font("Consolas", 9.25f);
     }
 }

@@ -142,6 +142,7 @@ namespace JohtoLauncher.Ui
             if (Pressed) r.Offset(Theme.F(1), Theme.F(2));
             JohtoArt.PaintBrushStroke(g, r, 7, Enabled ? (Pressed ? -0.12f : Hover ? 0.10f : 0f) : 0f, Enabled);
             JohtoArt.PaintPlayLabel(g, r, Text, Subtitle, Enabled);
+            JohtoArt.PaintPlaySeal(g, r, Enabled);
         }
     }
 
